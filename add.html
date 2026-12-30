@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/add.css">
+    <title>Add books</title>
+</head>
+<body>
+    <nav class="navbar">
+        <button class="menu-button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+        <ul class="menu" id="menu">
+            <li><a href="index.html">My library</a></li>
+            <li><a href="add.html">Add books</a></li>
+            <li><a href="friends.html">Friends' libraries</a></li>
+        </ul>
+    </nav>
+
+    <form id="add-form" class="search-wrapper">
+        <input type="text" id="add-input" class="search-input" placeholder="Search..." required>
+        <button type="submit" class="search-button">Search</button>
+    </form>
+    <p id="add-status"></p>
+    <div id="results"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/anime.js"></script>
+    <script src="js/add.js"></script>
+</body>
+</html>

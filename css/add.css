@@ -1,0 +1,81 @@
+#add-form, #add-status, #results {
+    max-width: 600px;
+    margin: 16px auto;
+    padding: 0 16px;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+}
+
+#add-status {
+    color: #999;
+    font-size: 14px;
+}
+
+.result {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+    padding: 12px;
+    background: #2c2c2c;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.result:hover {
+    border-color: #e94560;
+}
+
+.result img {
+    width: 60px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-info h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+}
+
+.result-info p {
+    margin: 0 0 8px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.badge {
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.badge.manga { background: #4a2030; color: #ff8fa3; }
+.badge.book { background: #1f3547; color: #8cc8f5; }
+
+.result button {
+    padding: 8px 16px;
+    background: transparent;
+    color: #e94560;
+    border: 2px solid #e94560;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.result button:hover {
+    background: #e94560;
+    color: #fff;
+}
+
+.result button:disabled {
+    background: transparent;
+    border-color: #555;
+    color: #888;
+    cursor: default;
+}

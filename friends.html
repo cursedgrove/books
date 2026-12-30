@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/library.css">
+    <link rel="stylesheet" href="css/friends.css">
+    <title>Friends' libraries</title>
+</head>
+<body>
+    <header class="friends-header">
+        <h1 id="page-title">Loading...</h1>
+        <p id="page-text"></p>
+        <p><a href="friends.html">All libraries</a> · <a href="index.html">My library</a></p>
+    </header>
+
+    <main id="people" class="people" hidden></main>
+
+    <div id="bookshelf" hidden>
+    <div class="search-wrapper">
+        <input type="text" class="search-input" placeholder="Search...">
+    </div>
+
+    <section class="library-controls">
+        <select id="show-filter" aria-label="Filter by availability">
+            <option value="all">All books</option>
+            <option value="available">Available now</option>
+        </select>
+        <select id="genre-filter" aria-label="Filter by genre"></select>
+        <select id="mood-filter" aria-label="Filter by mood"></select>
+    </section>
+
+    <main id="library"></main>
+
+    <form id="suggest-form" class="ask-form">
+        <h2 id="suggest-heading"></h2>
+        <label>Book title <input id="suggest-title" maxlength="200" required></label>
+        <label>Your name <input id="suggest-name" maxlength="60" required></label>
+        <label>Why? (optional) <textarea id="suggest-message" maxlength="500" rows="3"></textarea></label>
+        <button type="submit">Send suggestion</button>
+        <p id="suggest-status" role="status"></p>
+    </form>
+
+    </div>
+
+    <dialog id="ask-dialog" aria-labelledby="ask-title">
+        <form id="ask-form" class="ask-form">
+            <h2 id="ask-title"></h2>
+            <label>Your name <input id="ask-name" maxlength="60" required></label>
+            <label>Message (optional) <textarea id="ask-message" maxlength="500" rows="3"></textarea></label>
+            <button type="submit">Ask to borrow</button>
+            <button type="button" id="ask-cancel">Cancel</button>
+            <p id="ask-status" role="alert"></p>
+        </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/friends.js"></script>
+</body>
+</html>

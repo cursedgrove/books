@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/library.css">
+    <title>Book stuff</title>
+</head>
+<body>
+    <nav class="navbar">
+        <button class="menu-button" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+        <ul class="menu" id="menu">
+            <li><a href="index.html">My library</a></li>
+            <li><a href="add.html">Add books</a></li>
+            <li><a href="friends.html">Friends' libraries</a></li>
+        </ul>
+    </nav>
+
+    <form id="login" class="login" hidden>
+        <h1>Sign in</h1>
+        <label>Email <input type="email" id="login-email" autocomplete="username" required></label>
+        <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+        <p id="login-error" role="alert"></p>
+    </form>
+
+    <form id="profile" class="login" hidden>
+        <h1>Set up your library</h1>
+        <label>Your name (friends will see this)
+            <input id="profile-name" maxlength="60" required></label>
+        <label>Name for your link (like "maya" or "maya-reads")
+            <input id="profile-username" pattern="[a-z0-9\-]{3,30}" autocapitalize="none"
+                   title="3 to 30 lowercase letters, numbers or dashes" required></label>
+        <button type="submit">Create my library</button>
+        <p id="profile-error" role="alert"></p>
+    </form>
+
+    <main id="app" hidden>
+        <section class="share">
+            <h1 id="library-title"></h1>
+            <p>Your link for friends: <a id="share-link"></a></p>
+            <button type="button" id="copy-link">Copy link</button>
+        </section>
+
+        <section id="import-box" class="notice" hidden>
+            <p id="import-text"></p>
+            <button type="button" id="import-button">Upload them</button>
+        </section>
+
+        <section id="requests"></section>
+
+        <section>
+            <div class="search-wrapper">
+                <input type="text" class="search-input" placeholder="Search...">
+            </div>
+        </section>
+
+        <section class="library-controls">
+            <select id="type-filter" aria-label="Filter by type">
+                <option value="all">All types</option>
+                <option value="Manga">Manga</option>
+                <option value="Book">Books</option>
+            </select>
+            <select id="genre-filter" aria-label="Filter by genre"></select>
+            <select id="mood-filter" aria-label="Filter by mood"></select>
+            <select id="show-filter" aria-label="Filter by favorite or owned">
+                <option value="all">Show all</option>
+                <option value="favorite">Favorites</option>
+                <option value="owned">Owned</option>
+                <option value="not-owned">Not owned</option>
+                <option value="lent">Lent out</option>
+            </select>
+            <select id="sort-by" aria-label="Sort by">
+                <option value="newest">Recently added</option>
+                <option value="title">Title A-Z</option>
+                <option value="author">Author A-Z</option>
+            </select>
+            <button type="button" id="random-pick">Random pick</button>
+            <button type="button" id="new-shelf">+ New shelf</button>
+            <button type="button" id="sign-out">Sign out</button>
+        </section>
+
+        <section id="library"></section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/library.js"></script>
+</body>
+</html>
