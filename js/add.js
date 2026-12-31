@@ -33,6 +33,7 @@ addForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const name = addInput.value.trim();
   if (!name) return;
+  if (readIsbn(name)) return showIsbn(readIsbn(name));
 
   resultsBox.innerHTML = "";
   addStatus.textContent = "Searching...";

@@ -335,6 +335,7 @@ function getSeries(book) {
   const name = book.title
     .replace(/[\s,(\-]*\b(vol(ume)?\.?|book|part)\s*\d+.*$/i, "")
     .split(":")[0]
+    .replace(book.volume ? new RegExp(`\\s+${book.volume}$`) : "", "") // "Demon Slayer 3"
     .trim();
   return name || book.title;
 }
