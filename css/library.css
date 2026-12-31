@@ -389,3 +389,53 @@
 .volume-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .volume-actions button { flex: 1; padding: 0 12px; }
 .volume-dialog .volume-save { border-color: #e94560; color: #ff8fa3; }
+
+/* Settings */
+.settings {
+    box-sizing: border-box;
+    width: min(420px, 92vw);
+    max-height: 90vh;
+    margin: auto;
+    padding: 24px;
+    background: #2c2c2c;
+    color: #eee;
+    border: 1px solid #555;
+    border-radius: 12px;
+}
+
+.settings::backdrop { background: rgba(0, 0, 0, 0.7); }
+.settings h2, .settings h3, .settings p { margin: 0; }
+.settings h3 { font-size: 16px; }
+.settings p { color: #ff8fa3; font-size: 14px; }
+.settings .hint { color: #aaa; }
+
+.settings form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+}
+
+.settings input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+    background: #181a22;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.settings button {
+    padding: 10px 16px;
+    background: transparent;
+    color: #ff8fa3;
+    border: 1px solid #e94560;
+    border-radius: 20px;
+    cursor: pointer;
+}

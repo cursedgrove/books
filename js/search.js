@@ -18,10 +18,17 @@ function getGenres(subjects) {
   );
 }
 
-async function lookupBook(name) {
+function lookupBook(name) {
+  return searchOpenLibrary({ title: name, limit: 5 });
+}
+
+function lookupIsbn(isbn) {
+  return searchOpenLibrary({ isbn, limit: 1 });
+}
+
+async function searchOpenLibrary(search) {
   const params = new URLSearchParams({
-    title: name,
-    limit: 5,
+    ...search,
     fields: "title,author_name,first_publish_year,cover_i,subject",
   });
   const response = await fetch("https://openlibrary.org/search.json?" + params);

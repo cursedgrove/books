@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/add.css">
+    <link rel="stylesheet" href="css/scan.css">
     <title>Add books</title>
 </head>
 <body>
@@ -22,7 +23,11 @@
         <input type="text" id="add-input" class="search-input" placeholder="Search..." required>
         <button type="submit" class="search-button">Search</button>
     </form>
-    <p id="add-status"></p>
+    <div class="scan">
+        <button type="button" id="scan-button">Scan a barcode</button>
+        <div id="scanner"></div>
+    </div>
+    <p id="add-status" role="status"></p>
     <div id="results"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
@@ -31,5 +36,6 @@
     <script src="js/search.js"></script>
     <script src="js/anime.js"></script>
     <script src="js/add.js"></script>
+    <script src="js/scan.js"></script>
 </body>
 </html>

@@ -20,6 +20,7 @@ const defaultShelves = [
   { id: "wishlist", name: "Wishlist" },
 ];
 
+let myProfile = null;
 let library = [];
 let customShelves = [];
 let requests = [];
@@ -734,6 +735,7 @@ async function openLibrary() {
 
   profileForm.hidden = true;
   app.hidden = false;
+  myProfile = profile;
   document.querySelector("#library-title").textContent = `${profile.display_name}'s library`;
   const link = new URL("friends.html?u=" + profile.username, location.href).href;
   const shareLink = document.querySelector("#share-link");

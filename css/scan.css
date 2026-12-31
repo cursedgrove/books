@@ -1,0 +1,17 @@
+.scan {
+    max-width: 600px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+    text-align: center;
+}
+
+#scan-button {
+    padding: 10px 20px;
+    background: transparent;
+    color: #ff8fa3;
+    border: 1px solid #e94560;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#scanner { margin-top: 12px; border-radius: 12px; overflow: hidden; }

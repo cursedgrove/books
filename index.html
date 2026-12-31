@@ -30,7 +30,7 @@
         <h1>Set up your library</h1>
         <label>Your name (friends will see this)
             <input id="profile-name" maxlength="60" required></label>
-        <label>Name for your link (like "maya" or "maya-reads")
+        <label>Name for your link (like "joc" or "joc-reads")
             <input id="profile-username" pattern="[a-z0-9\-]{3,30}" autocapitalize="none"
                    title="3 to 30 lowercase letters, numbers or dashes" required></label>
         <button type="submit">Create my library</button>
@@ -79,15 +79,48 @@
             </select>
             <button type="button" id="random-pick">Random pick</button>
             <button type="button" id="new-shelf">+ New shelf</button>
+            <button type="button" id="open-settings">Settings</button>
             <button type="button" id="sign-out">Sign out</button>
         </section>
 
         <section id="library"></section>
     </main>
 
+    <dialog id="settings" class="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Settings</h2>
+
+        <form id="name-form">
+            <h3>Name and link</h3>
+            <label>Your name (friends will see this)
+                <input id="edit-name" maxlength="60" required></label>
+            <label>Name for your link
+                <input id="edit-username" pattern="[a-z0-9\-]{3,30}" autocapitalize="none"
+                       title="3 to 30 lowercase letters, numbers or dashes" required></label>
+            <p class="hint">If you change your link, the old one stops working.</p>
+            <button type="submit">Save name</button>
+            <p id="name-status" role="status"></p>
+        </form>
+
+        <form id="password-form">
+            <h3>Change password</h3>
+            <input type="email" id="password-email" autocomplete="username" hidden>
+            <label>Current password
+                <input type="password" id="old-password" autocomplete="current-password" required></label>
+            <label>New password (at least 8 characters)
+                <input type="password" id="new-password" autocomplete="new-password" minlength="8" required></label>
+            <label>New password again
+                <input type="password" id="new-password-2" autocomplete="new-password" minlength="8" required></label>
+            <button type="submit">Change password</button>
+            <p id="password-status" role="status"></p>
+        </form>
+
+        <button type="button" id="close-settings">Close</button>
+    </dialog>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
     <script src="js/db.js"></script>
     <script src="js/main.js"></script>
     <script src="js/library.js"></script>
+    <script src="js/settings.js"></script>
 </body>
 </html>
