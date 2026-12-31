@@ -77,6 +77,7 @@ async function loadEverything() {
   library = books.data.map(row => ({ ...row.data, id: row.id }));
   customShelves = shelves.data;
   requests = asks.data;
+  showEnglish();
   showRequests();
   showLibrary();
 }
@@ -124,6 +125,65 @@ async function importOldBooks(event) {
   localStorage.removeItem("shelves");
   showImport();
   await loadEverything();
+}
+
+// ---------- Switch Japanese titles to English ----------
+
+const englishBox = document.querySelector("#english-box");
+const englishText = document.querySelector("#english-text");
+const englishButton = document.querySelector("#english-button");
+
+function showEnglish() {
+  const count = library.filter(b => hasJapanese(b.title)).length;
+  englishBox.hidden = !count;
+  englishText.textContent = count === 1
+    ? "1 book has a Japanese title."
+    : `${count} books have Japanese titles.`;
+}
+
+englishButton.addEventListener("click", async () => {
+  englishButton.disabled = true;
+  englishText.textContent = "Looking up the English titles...";
+
+  const books = library.filter(b => hasJapanese(b.title));
+  const series = new Map(); // look up each series only once
+  const missed = [];
+  for (const book of books) {
+    const { name } = splitVolume(book.title);
+    if (!series.has(name)) series.set(name, await lookupManga(name).catch(() => []));
+    const english = getEnglish(book, series.get(name));
+    if (english) await updateBook(book, english);
+    else missed.push(book.title);
+  }
+
+  englishButton.disabled = false;
+  showEnglish();
+  if (missed.length) englishText.textContent = "Couldn't find English titles for: " + missed.join(", ");
+});
+
+// ---------- Fix a title or cover by hand ----------
+
+function editTitle(book) {
+  const title = (prompt("Title:", book.title) || "").trim();
+  if (title) updateBook(book, { title });
+}
+
+// Swap between the saved cover and the series cover from AniList
+async function switchCover(book) {
+  if (book.oldCoverUrl !== undefined) {
+    const { oldCoverUrl } = book;
+    delete book.oldCoverUrl;
+    updateBook(book, { coverUrl: oldCoverUrl });
+    return;
+  }
+  const name = getSeries(book).toLowerCase();
+  const results = await lookupManga(name).catch(() => []);
+  const manga = results.find(m => m.title.toLowerCase().startsWith(name));
+  if (!manga?.coverUrl) {
+    alert("Couldn't find a series cover for this one.");
+    return;
+  }
+  updateBook(book, { coverUrl: manga.coverUrl, oldCoverUrl: book.coverUrl || null });
 }
 
 // ---------- Requests from friends ----------
@@ -705,6 +765,11 @@ function makeCard(book) {
       ? [makeButton("Volumes I own", "", () => openVolumes(book))] : []),
     ...(!book.volumes?.length
       ? [makeButton(getVolume(book) ? "Change volume" : "Set volume", "", () => setVolume(book))] : []),
+    makeButton("Edit title", "", () => editTitle(book)),
+    ...(type === "Manga"
+      ? [makeButton(book.oldCoverUrl === undefined ? "Use series cover" : "Use old cover", "",
+          () => switchCover(book))]
+      : [makeButton("Mark as manga", "", () => updateBook(book, { type: "Manga" }))]),
     makeButton("Change series", "", () => editSeries(book)),
     makeButton("Remove", "", () => removeBook(book))
   );

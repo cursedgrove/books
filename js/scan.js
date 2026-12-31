@@ -87,29 +87,71 @@ async function showIsbn(isbn) {
   try {
     const found = await lookupIsbn(isbn);
     if (!found) {
-      addStatus.textContent = `No exact match for ${isbn}. Try searching the title instead.`;
+      addStatus.textContent = `No site has a match for ${isbn}.`;
+      offerTitle(isbn);
       return;
     }
     const { language, ...book } = found;
 
     // Check AniList too, so manga gets the right label
-    const series = book.title.split(/[,:(]|\bvol/i)[0].replace(/\s+\d+$/, "").trim();
-    const mangaList = await lookupManga(series).catch(() => []);
+    const mangaList = await lookupManga(getSeriesName(book.title)).catch(() => []);
     const isManga = book.isManga || matchesManga(book, mangaList);
 
     // "Attack on Titan 3" is volume 3
-    const number = isManga && book.title.match(/\D\s(\d{1,3})$/);
-    if (number) book.volume = Number(number[1]);
+    if (isManga) Object.assign(book, readVolume(book.title));
+    const english = hasJapanese(book.title) &&
+      getEnglish(book, await lookupManga(splitVolume(book.title).name).catch(() => []));
+    if (english) Object.assign(book, english);
 
     addStatus.textContent = `ISBN ${isbn}. ` +
       (language && language !== LANGUAGE
         ? `This barcode is for the ${languageNames[language] || language} edition. `
         : "") +
       "Check that it matches your book. It will be added as Owned.";
-    showResult({ ...book, isbn, type: isManga ? "Manga" : "Book", owned: true });
+    showResult({ ...book, isbn, type: isManga || english ? "Manga" : "Book", owned: true });
   } catch (error) {
     addStatus.textContent = "Couldn't look that up: " + error.message;
+    offerTitle(isbn);
   }
+}
+
+function getSeriesName(title) {
+  return title.split(/[,:(]|\bvol/i)[0].replace(/\s+\d+$/, "").trim();
+}
+
+function readVolume(title) {
+  const match = title.match(/\D\s(\d{1,3})$/);
+  return match ? { volume: Number(match[1]) } : {};
+}
+
+// When no site knows the barcode, use the title from the cover instead
+function offerTitle(isbn) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "type-title";
+  button.textContent = "Type the title myself";
+  button.addEventListener("click", async () => {
+    const title = (prompt('Title and volume, like "Demon Slayer 3":') || "").trim();
+    if (!title) return;
+    button.disabled = true;
+
+    // AniList fills in the author, genres and cover if it's a manga
+    const series = getSeriesName(title);
+    const mangaList = await lookupManga(series).catch(() => []);
+    const manga = mangaList.find(m => m.title.toLowerCase().startsWith(series.toLowerCase()));
+
+    resultsBox.innerHTML = "";
+    addStatus.textContent = manga
+      ? "The cover is for the whole series. It will be added as Owned."
+      : "It will be added as Owned.";
+    const { volumeTotal, ...details } = manga || { author: "Unknown", year: "", genres: [], coverUrl: null };
+    showResult({
+      ...details, title, isbn, owned: true,
+      type: manga ? "Manga" : "Book",
+      ...(manga ? readVolume(title) : {}),
+    });
+  });
+  resultsBox.append(button);
 }
 
 scanButton.addEventListener("click", () => scanner ? stopScanning() : startScanning());

@@ -5,7 +5,8 @@
     text-align: center;
 }
 
-#scan-button {
+#scan-button,
+.type-title {
     padding: 10px 20px;
     background: transparent;
     color: #ff8fa3;

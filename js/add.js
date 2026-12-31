@@ -50,6 +50,7 @@ addForm.addEventListener("submit", async (event) => {
     ...(books.value || []).map(b => ({
       ...b,
       type: b.isManga || matchesManga(b, mangaList) ? "Manga" : "Book",
+      ...(hasJapanese(b.title) ? getEnglish(b, mangaList) : {}),
     })),
   ];
 
